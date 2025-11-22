@@ -1,160 +1,96 @@
-
 import 'package:flutter/material.dart';
+import 'package:flutter_bounceable/flutter_bounceable.dart';
+import 'package:provider/provider.dart';
+import '../../../App_Manager/app_provider.dart';
+import '../../../Models/category_data.dart';
+import '../../../l10n/app_localizations.dart';
 
-import '../../../gen/assets.gen.dart';
-import '../../../models/category_data.dart';
 
-class CategoryItem extends StatelessWidget {
-  final int index;
+class CategoryItem extends StatefulWidget {
   final CategoryData categoryData;
+  final int index;
   final Function(CategoryData) onTap;
-  const CategoryItem({super.key, required this.categoryData, required this.index,required this.onTap, });
+
+  const CategoryItem({
+    super.key,
+    required this.categoryData,
+    required this.index,
+    required this.onTap,
+  });
 
   @override
+  State<CategoryItem> createState() => _CategoryItemState();
+}
+
+class _CategoryItemState extends State<CategoryItem> {
+  @override
   Widget build(BuildContext context) {
+    var provider = Provider.of<AppProvider>(context);
+    var local = AppLocalizations.of(context)!;
+    var theme = Theme.of(context);
+
+    final Color buttonBackgroundColor = provider.isDark() ? const Color(0x80000000) : const Color(0x80FFFFFF);
+    final Color circleColor = provider.isDark() ? Colors.black : Colors.white;
+    final Color arrowColor = provider.isDark() ? Colors.white : Colors.black;
+    final TextDirection buttonDirection = widget.index.isEven ? TextDirection.ltr : TextDirection.rtl;
+
     return Container(
-          alignment:index.isEven? Alignment.bottomRight : Alignment.bottomLeft,
-           height: 200,
-           width: double.infinity,
-           margin: EdgeInsets.symmetric(vertical:  10),
-           // padding: EdgeInsets.symmetric(vertical: 10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16.0),
-            image: DecorationImage(
-              fit: BoxFit.fill,
-              image: AssetImage(categoryData.CategoryImage),
-            ),
-         //   color: Colors.white54,
-            ),
-              child: GestureDetector(
-                onTap: (){
-                  onTap(categoryData);
-                },
-                child: Container(
-                height: 55,
-                  margin: EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: Colors.white54,
-                    borderRadius: BorderRadius.circular(50),
-                  ),
-                  child: Directionality(
-                    textDirection:index.isEven? TextDirection.ltr :TextDirection.rtl,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                        child: Text("View All", style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w500,
-                        ),),
-                        ),
-                        CircleAvatar(
-                          backgroundColor: Colors.white,
-                          radius: 30,
-                          child: Icon( Icons.arrow_forward_ios ,)
-                        ),
-                      ],
+      alignment: widget.index.isEven
+          ? Alignment.bottomRight
+          : Alignment.bottomLeft,
+      margin: const EdgeInsets.all(10),
+      height: 200,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        image: DecorationImage(
+          image: AssetImage(
+            provider.isDark()
+                ? widget.categoryData.darkImage
+                : widget.categoryData.lightImage,
+          ),
+          fit: BoxFit.cover,
+        ),
+      ),
+      child: Bounceable(
+        onTap: () {
+          widget.onTap(widget.categoryData);
+        },
+        child: Container(
+          margin: const EdgeInsets.all(10),
+          width: 170,
+          height: 60,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(30),
+            color: buttonBackgroundColor,
+          ),
+          child: Directionality(
+            textDirection: buttonDirection,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                  child: Text(
+                    local.viewAll,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      color: arrowColor,
                     ),
                   ),
-                )
-              ),
+                ),
+                CircleAvatar(
+                  radius: 30,
+                  backgroundColor: circleColor,
+                  child: Icon(
+                    widget.index.isEven ? Icons.arrow_forward_ios : Icons.arrow_back_ios,
+                    size: 20,
+                    color: arrowColor,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
-
-// import 'package:flutter/material.dart';
-//
-// import '../../../gen/assets.gen.dart';
-// import '../../../models/category_data.dart';
-//
-// class CategoryItem extends StatelessWidget {
-//   final CategoryData categoryData;
-//   const CategoryItem({super.key, required this.categoryData});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Container(
-//         height: 200,
-//         width: double.infinity,
-//         margin: EdgeInsets.symmetric(vertical: 10),
-//         decoration: BoxDecoration(
-//           borderRadius: BorderRadius.circular(16),
-//           image: DecorationImage(
-//             fit: BoxFit.fill,
-//             image: AssetImage(categoryData.CategoryImage),
-//           ),
-//         ),
-//         child: Row(
-//           children: [
-//             Container(
-//               alignment: Alignment.bottomRight,
-//               height: 200,
-//               width: double.infinity,
-//               margin: EdgeInsets.symmetric(vertical:  10),
-//               // padding: EdgeInsets.symmetric(vertical: 10),
-//               decoration: BoxDecoration(
-//                 borderRadius: BorderRadius.circular(16.0),
-//                 image: DecorationImage(
-//                   image: AssetImage(categoryData.CategoryImage),
-//                 ),
-//                 //   color: Colors.white54,
-//               ),
-//               child: GestureDetector(
-//                   onTap: (){},
-//                   child: Container(
-//                     height: 55,
-//                     decoration: BoxDecoration(
-//                       color: Colors.white54,
-//                       borderRadius: BorderRadius.circular(30),
-//                     ),
-//                     child: Row(
-//                       mainAxisSize: MainAxisSize.min,
-//                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//                       children: [
-//                         Padding(
-//                           padding: const EdgeInsets.symmetric(horizontal: 12.0),
-//                           child: Text("View All", style: TextStyle(
-//                             fontSize: 24,
-//                             fontWeight: FontWeight.w500,
-//                           ),),
-//                         ),
-//                         CircleAvatar(
-//                           backgroundColor: Colors.white,
-//                           radius: 30,
-//                           child: Assets.icons.arrowIcn.image(),
-//                         ),
-//                       ],
-//                     ),
-//                   )
-//               ),
-//             ),
-//           ],
-//         )
-//     );
-//   }
-// }
-
-//******************************************
-// child: Row(
-// // spacing: 20,
-// children: [
-// Padding(
-// padding: const EdgeInsets.symmetric(horizontal: 12.0),
-// child: Text("View All", style: TextStyle(
-// fontSize: 24,
-// fontWeight: FontWeight.w500,
-// color: Color(0xff171717),),
-// ),
-// ),
-// CircleAvatar(
-// backgroundColor: Colors.white,
-// radius: 30,
-//
-// ),
-// ],
-// )
-// ),
-// ],
-// ),

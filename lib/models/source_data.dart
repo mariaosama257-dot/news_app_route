@@ -9,8 +9,8 @@ class SourceData{
 
  factory SourceData.fromJson(Map<String, dynamic> json){
     return SourceData(
-      SourceId: json['id'],
-      SourceName: json['name'],
+      SourceId: json['id']??'',
+      SourceName: json['name']??'',
     );
   }
 }

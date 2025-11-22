@@ -1,0 +1,18 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "News App",
+  "categories": "Categories",
+  "home": "Home",
+  "goodMorningHereIsSomeNewsForYou": "Good Morning! Here Are Some News For You",
+  "viewAll": "viewAll",
+  "settings": "Settings",
+  "search": "Search",
+  "language": "Language",
+  "arabic": "Arabic",
+  "english": "English",
+  "theme": "Theme Mode",
+  "light": "Light Mode",
+  "dark": "Dark Mode",
+  "goToHome": "Go to Home"
+}

@@ -1,0 +1,18 @@
+{
+  "@@locale": "ar",
+
+  "appTitle": "تطبيق الأخبار",
+  "categories": "التصنيفات",
+  "home": "الرئيسية",
+  "goodMorningHereIsSomeNewsForYou": "صباح الخير، إليك بعض الأخبار اليوم",
+  "viewAll": "استعراض",
+  "settings": "الإعدادات",
+  "search": "بحث ",
+  "language": "اللغة",
+  "arabic": "العربية",
+  "english": "الإنجليزية",
+  "theme": "وضع السمة",
+  "light": "الوضع الفاتح",
+  "dark": "الوضع الداكن",
+  "goToHome": "الانتقال إلى الرئيسية"
+}
